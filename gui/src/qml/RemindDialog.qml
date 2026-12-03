@@ -7,6 +7,7 @@ import "controls" as C
 import org.streetpea.chiaking
 
 Dialog {
+    Material.background: "#1A1A1A"
     id: dialog
     property alias text: label.text
     property var remotePlay
@@ -72,6 +73,7 @@ Dialog {
             Button {
                 text: qsTr("Yes")
                 Material.background: Material.accent
+                Material.foreground: "#000000"
                 flat: true
                 leftPadding: 50
                 onClicked: dialog.accept()
@@ -92,6 +94,7 @@ Dialog {
 
             Button {
                 Material.background: Material.accent
+                Material.foreground: "#000000"
                 text: qsTr("No")
                 flat: true
                 leftPadding: 50
@@ -113,6 +116,7 @@ Dialog {
 
             Button {
                 Material.background: Material.accent
+                Material.foreground: "#000000"
                 text: qsTr("Remind Me Later")
                 flat: true
                 leftPadding: 50

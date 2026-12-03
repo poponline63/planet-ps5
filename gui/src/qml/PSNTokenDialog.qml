@@ -374,6 +374,7 @@ DialogView {
 
         Item {
             Dialog {
+                Material.background: "#1A1A1A"
                 id: logDialog
                 parent: Overlay.overlay
                 x: Math.round((root.width - width) / 2)

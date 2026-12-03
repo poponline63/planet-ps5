@@ -106,6 +106,7 @@ DialogView {
                                 modelData.physicalButton[0]
                         }
                         Material.background: visualFocus ? Material.accent : undefined
+                        Material.foreground: visualFocus ? "#000000" : undefined
 
                         Component.onDestruction: {
                             if (visualFocus) {
@@ -195,6 +196,7 @@ DialogView {
                                 modelData.physicalButton[1]
                         }
                         Material.background: visualFocus ? Material.accent : undefined
+                        Material.foreground: visualFocus ? "#000000" : undefined
 
                         Component.onDestruction: {
                             if (visualFocus) {
@@ -277,6 +279,7 @@ DialogView {
         }
 
         Dialog {
+            Material.background: "#1A1A1A"
             id: buttonDialog
             property int buttonValue
             property int buttonIndex

@@ -8,6 +8,7 @@ Button {
     property bool sendOutput: false
 
     Material.background: visualFocus ? Material.accent : undefined
+    Material.foreground: visualFocus ? "#000000" : undefined
 
     Component.onDestruction: {
         if (visualFocus) {

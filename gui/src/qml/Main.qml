@@ -12,7 +12,10 @@ Item {
     readonly property bool preferSeparateStreamSettingsWindows: Chiaki.window.runtimeRendererBackend === 1 && Chiaki.session
     property bool useSeparateStreamSettingsWindows: false
     Material.theme: Material.Dark
-    Material.accent: "#00a7ff"
+    Material.accent: "#FFFFFF"
+    Material.primary: "#1A1A1A"
+    Material.foreground: "#FFFFFF"
+    Material.background: "#000000"
 
     function controllerButton(name) {
         let type = "deck";
@@ -422,6 +425,7 @@ Item {
             bottomMargin: 30
         }
         color: Material.accent
+        Material.foreground: "#000000"
         width: errorLayout.width + 40
         height: errorLayout.height + 20
         radius: 8
@@ -455,6 +459,7 @@ Item {
     }
 
     Dialog {
+        Material.background: "#1A1A1A"
         id: infoDialog
         property alias text: infoDialogLabel.text
         property Item restoreFocusItem
@@ -490,6 +495,7 @@ Item {
                 Button {
                     text: qsTr("OK")
                     Material.background: Material.accent
+                    Material.foreground: "#000000"
                     flat: true
                     leftPadding: 50
                     onClicked: infoDialog.close()

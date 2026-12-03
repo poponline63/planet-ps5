@@ -272,6 +272,7 @@ Item {
             Layout.preferredHeight: 60
             text: qsTr("Go to Home Screen")
             Material.background: activeFocus ? parent.Material.accent : undefined
+            Material.foreground: activeFocus ? "#000000" : undefined
             Material.roundedScale: Material.SmallScale
             onClicked: Chiaki.sessionGoHome()
             Keys.onReturnPressed: clicked()
@@ -293,6 +294,7 @@ Item {
         opacity: networkIndicatorTimer.running ? 0.7 : 0.0
         visible: opacity
         Material.background: Material.accent
+        Material.foreground: "#000000"
 
         Behavior on opacity { NumberAnimation { duration: 400 } }
 
@@ -351,7 +353,7 @@ Item {
                         }
                         text: parent.visible ? Chiaki.window.queueDepthAverage.toFixed(1) : ""
                         font.bold: true
-                        color: "#90caf9"
+                        color: "#A7A7A7"
                         font.pixelSize: 18
                     }
                 }
@@ -373,7 +375,7 @@ Item {
                         }
                         text: parent.visible ? qsTr("%1 ms").arg((Chiaki.window.pendingFrameAge * 1000.0).toFixed(0)) : ""
                         font.bold: true
-                        color: "#90caf9"
+                        color: "#A7A7A7"
                         font.pixelSize: 18
                     }
                 }
@@ -959,6 +961,7 @@ Item {
                     font.pixelSize: 24
                     Material.roundedScale: Material.SmallScale
                     Material.background: activeFocus ? parent.Material.accent : undefined
+                    Material.foreground: activeFocus ? "#000000" : undefined
                     KeyNavigation.right: noButton
                     Keys.onReturnPressed: clicked()
                     Keys.onEscapePressed: sessionStopDialog.close()
@@ -978,6 +981,7 @@ Item {
                     font.pixelSize: 24
                     Material.roundedScale: Material.SmallScale
                     Material.background: activeFocus ? parent.Material.accent : undefined
+                    Material.foreground: activeFocus ? "#000000" : undefined
                     KeyNavigation.left: sleepButton
                     Keys.onReturnPressed: clicked()
                     Keys.onEscapePressed: sessionStopDialog.close()
@@ -1023,7 +1027,7 @@ Item {
             anchors.fill: parent
             radius: 12
             color: Material.background
-            border.color: "#666666"
+            border.color: "#333333"
             border.width: 1
         }
 
@@ -1058,6 +1062,7 @@ Item {
                     font.pixelSize: 24
                     Material.roundedScale: Material.SmallScale
                     Material.background: activeFocus ? parent.Material.accent : undefined
+                    Material.foreground: activeFocus ? "#000000" : undefined
                     KeyNavigation.right: separateNoButton
                     Keys.onReturnPressed: clicked()
                     Keys.onEscapePressed: separateSessionStopWindow.visible = false
@@ -1076,6 +1081,7 @@ Item {
                     font.pixelSize: 24
                     Material.roundedScale: Material.SmallScale
                     Material.background: activeFocus ? parent.Material.accent : undefined
+                    Material.foreground: activeFocus ? "#000000" : undefined
                     KeyNavigation.left: separateSleepButton
                     Keys.onReturnPressed: clicked()
                     Keys.onEscapePressed: separateSessionStopWindow.visible = false
@@ -1089,6 +1095,7 @@ Item {
     }
 
     Dialog {
+        Material.background: "#1A1A1A"
         id: sessionPinDialog
         parent: Overlay.overlay
         x: Math.round((root.width - width) / 2)
@@ -1156,7 +1163,7 @@ Item {
             anchors.fill: parent
             radius: 12
             color: Material.background
-            border.color: "#666666"
+            border.color: "#333333"
             border.width: 1
         }
 

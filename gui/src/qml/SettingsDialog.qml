@@ -2008,6 +2008,7 @@ DialogView {
                                     property bool firstInFocusChain: false
                                     property bool lastInFocusChain: index > consolesView.count + hiddenConsolesView.count - 2
                                     Material.background: visualFocus ? Material.accent : undefined
+                                    Material.foreground: visualFocus ? "#000000" : undefined
 
                                     Component.onDestruction: {
                                         if (visualFocus) {
@@ -2121,6 +2122,7 @@ DialogView {
                                     property bool firstInFocusChain: false
                                     property bool lastInFocusChain: index > hiddenConsolesView.count - 2
                                     Material.background: visualFocus ? Material.accent : undefined
+                                    Material.foreground: visualFocus ? "#000000" : undefined
 
                                     Component.onDestruction: {
                                         if (visualFocus) {
@@ -2223,6 +2225,7 @@ DialogView {
                             onClicked: Chiaki.settings.clearKeyMapping()
                             Material.roundedScale: Material.SmallScale
                             Material.background: visualFocus ? Material.accent : undefined
+                            Material.foreground: visualFocus ? "#000000" : undefined
                             onActiveFocusChanged: if (activeFocus) keysFlick.ensureItemVisible(this)
 
                             Component.onDestruction: {
@@ -2285,6 +2288,7 @@ DialogView {
                             property bool lastInFocusChain: false
                             Material.roundedScale: Material.SmallScale
                             Material.background: visualFocus ? Material.accent : undefined
+                            Material.foreground: visualFocus ? "#000000" : undefined
                             onActiveFocusChanged: if (activeFocus) keysFlick.ensureItemVisible(this)
 
                             Component.onDestruction: {
@@ -2357,6 +2361,7 @@ DialogView {
                             property bool lastInFocusChain: false
                             Material.roundedScale: Material.SmallScale
                             Material.background: visualFocus ? Material.accent : undefined
+                            Material.foreground: visualFocus ? "#000000" : undefined
                             onActiveFocusChanged: if (activeFocus) keysFlick.ensureItemVisible(this)
 
                             Component.onDestruction: {
@@ -2429,6 +2434,7 @@ DialogView {
                                     text: modelData.keyName
                                     Material.roundedScale: Material.SmallScale
                                     Material.background: visualFocus ? Material.accent : undefined
+                                    Material.foreground: visualFocus ? "#000000" : undefined
                                     onActiveFocusChanged: if (activeFocus) keysFlick.ensureItemVisible(this)
                                     Component.onDestruction: {
                                         if (visualFocus) {
@@ -3109,6 +3115,7 @@ DialogView {
         }
 
         Dialog {
+            Material.background: "#1A1A1A"
             id: aboutDialog
             parent: Overlay.overlay
             x: Math.round((root.width - width) / 2)
@@ -3152,6 +3159,7 @@ DialogView {
         }
 
         Dialog {
+            Material.background: "#1A1A1A"
             id: keyDialog
             focus: false
             property int buttonValue
@@ -3198,6 +3206,7 @@ DialogView {
         }
 
         Dialog {
+            Material.background: "#1A1A1A"
             id: controllerMappingDialog
             property bool resetFocus: true
             property bool resetMapping: false
@@ -3244,6 +3253,7 @@ DialogView {
         }
 
         Dialog {
+            Material.background: "#1A1A1A"
             id: steamControllerMappingDialog
             property bool resetMapping: false
             parent: Overlay.overlay
