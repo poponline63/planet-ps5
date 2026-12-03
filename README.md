@@ -7,7 +7,7 @@ chiaki-planet is a reskinned fork of chiaki-ng by streetpea, AGPL-3.0, with cred
 - Upstream: [chiaki-ng](https://github.com/streetpea/chiaki-ng) by streetpea and contributors, based on [Chiaki](https://git.sr.ht/~thestr4ng3r/chiaki) by Florian Markl and contributors.
 - License: GNU AGPL-3.0, same as upstream (see [COPYING](COPYING) and [LICENSES](LICENSES)). Full source for every build is in this repository: https://github.com/poponline63/chiaki-planet
 - What is different: a black and white monospace theme (Cascadia Mono, Consolas fallback), an ASCII planet icon and logo, a lightly animated ASCII planet on the console screen, and smoother defaults for 1080p/60fps on Windows laptops (D3D11VA hardware decode, 18000 kbps auto bitrate for local 1080p). Saved settings always win over these defaults.
-- v1.1 adds two upstream chiaki-ng changes not yet merged there: a Jitter Buffer setting (Settings > Audio/WiFi, default 16 ms, raise it on jittery Wi-Fi; upstream PR #936) and keeping Windows awake while you play with only a controller (upstream PR #940).
+- v1.1 adds two upstream chiaki-ng changes not yet merged there: a Jitter Buffer setting (Settings > Audio/Wifi, default 16 ms, raise it on jittery Wi-Fi; upstream PR #936) and keeping Windows awake while you play with only a controller (upstream PR #940).
 - Settings and pairing are shared with chiaki-ng (same `HKCU\Software\Chiaki` location), so registered consoles carry over.
 - Recommended laptop Wi-Fi settings: [docs/PLANET-RECOMMENDED-SETTINGS.md](docs/PLANET-RECOMMENDED-SETTINGS.md)
 - Build: GitHub Actions workflow `.github/workflows/build-planet-windows.yml` produces a portable Windows x64 zip.

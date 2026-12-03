@@ -1847,7 +1847,7 @@ DialogView {
                                     verticalCenter: parent.verticalCenter
                                     leftMargin: 10
                                 }
-                                text: qsTr("%1 ms (raise for jittery Wi-Fi, adds latency)").arg(parent.value)
+                                text: qsTr("%1 ms wait").arg(parent.value)
                             }
                         }
 

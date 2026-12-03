@@ -14,7 +14,7 @@ These are suggestions, not forced. chiaki-planet only changes defaults that appl
 | Bitrate, remote, left on auto (0) | upstream preset (15000 kbps at 1080p) | same |
 | Hardware decoder (Windows) | d3d11va | auto (tries Vulkan first) |
 | Codec | PS5: H.265, PS4: H.264 | same |
-| Jitter Buffer (Settings > Audio/WiFi) | 16 ms | 16 ms (fixed, no setting) |
+| Jitter Buffer (Settings > Audio/Wifi) | 16 ms | 16 ms (fixed, no setting) |
 
 If D3D11VA is not available on the machine, the app falls back to the upstream automatic choice.
 
@@ -37,7 +37,7 @@ If D3D11VA is not available on the machine, the app falls back to the upstream a
 - Keep the codec on H.265 for PS5: same quality at a lower bitrate.
 - Keep the hardware decoder on d3d11va (or auto). Use "none" only to troubleshoot.
 - If you see a "Wi-Fi dropped packets" warning often, lower the bitrate one step before lowering resolution.
-- On jittery Wi-Fi (artifacts or dropped frames with a decent signal), raise Settings > Audio/WiFi > Jitter Buffer to 33 or 50 ms. It only adds delay when a packet is late. Keep it as low as works.
+- On jittery Wi-Fi (artifacts or dropped frames with a decent signal), raise Settings > Audio/Wifi > Jitter Buffer to 33 or 50 ms. It only adds delay when a packet is late. Keep it as low as works.
 - Leave the placebo preset on Default or Fast on a low-power laptop GPU; High Quality costs more GPU time per frame.
 
 ## Troubleshooting stutter
