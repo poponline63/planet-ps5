@@ -3116,6 +3116,7 @@ DialogView {
 
         Dialog {
             Material.background: "#1A1A1A"
+            Overlay.modal: Rectangle { color: "#B3000000" }
             id: aboutDialog
             parent: Overlay.overlay
             x: Math.round((root.width - width) / 2)
@@ -3160,6 +3161,7 @@ DialogView {
 
         Dialog {
             Material.background: "#1A1A1A"
+            Overlay.modal: Rectangle { color: "#B3000000" }
             id: keyDialog
             focus: false
             property int buttonValue
@@ -3207,6 +3209,7 @@ DialogView {
 
         Dialog {
             Material.background: "#1A1A1A"
+            Overlay.modal: Rectangle { color: "#B3000000" }
             id: controllerMappingDialog
             property bool resetFocus: true
             property bool resetMapping: false
@@ -3254,6 +3257,7 @@ DialogView {
 
         Dialog {
             Material.background: "#1A1A1A"
+            Overlay.modal: Rectangle { color: "#B3000000" }
             id: steamControllerMappingDialog
             property bool resetMapping: false
             parent: Overlay.overlay

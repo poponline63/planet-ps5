@@ -460,6 +460,7 @@ Item {
 
     Dialog {
         Material.background: "#1A1A1A"
+        Overlay.modal: Rectangle { color: "#B3000000" }
         id: infoDialog
         property alias text: infoDialogLabel.text
         property Item restoreFocusItem

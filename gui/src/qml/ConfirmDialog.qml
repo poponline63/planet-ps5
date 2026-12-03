@@ -6,6 +6,7 @@ import "controls" as C
 
 Dialog {
     Material.background: "#1A1A1A"
+    Overlay.modal: Rectangle { color: "#B3000000" }
     id: dialog
     property alias text: label.text
     property var callback

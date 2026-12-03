@@ -448,7 +448,7 @@ Pane {
         renderStrategy: Canvas.Cooperative
 
         Behavior on opacity { NumberAnimation { duration: 1200; easing.type: Easing.OutCubic } }
-        Component.onCompleted: opacity = 0.45
+        Component.onCompleted: opacity = 0.3
 
         Timer {
             interval: 100

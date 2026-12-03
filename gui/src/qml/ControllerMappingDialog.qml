@@ -280,6 +280,7 @@ DialogView {
 
         Dialog {
             Material.background: "#1A1A1A"
+            Overlay.modal: Rectangle { color: "#B3000000" }
             id: buttonDialog
             property int buttonValue
             property int buttonIndex
