@@ -1830,6 +1830,34 @@ DialogView {
 
                         Label {
                             Layout.alignment: Qt.AlignRight
+                            text: qsTr("Jitter Buffer:")
+                        }
+
+                        C.Slider {
+                            Layout.preferredWidth: 250
+                            from: 16
+                            to: 100
+                            stepSize: 1
+                            value: Chiaki.settings.jitterBufferMs
+                            onMoved: Chiaki.settings.jitterBufferMs = value
+
+                            Label {
+                                anchors {
+                                    left: parent.right
+                                    verticalCenter: parent.verticalCenter
+                                    leftMargin: 10
+                                }
+                                text: qsTr("%1 ms wait").arg(parent.value)
+                            }
+                        }
+
+                        Label {
+                            Layout.alignment: Qt.AlignRight
+                            text: qsTr("(16 ms)")
+                        }
+
+                        Label {
+                            Layout.alignment: Qt.AlignRight
                             text: qsTr("Request IDR Frame on FEC Failure")
                         }
 
