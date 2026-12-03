@@ -78,6 +78,9 @@ struct chiaki_ffmpeg_decoder_t
 	ChiakiFfmpegPacketSlot decode_slot;
 	uint64_t queue_overflow_drops;
 	uint64_t queue_overflow_last_log_us;
+	// Set when an already accepted frame is dropped or fails to decode, so the next
+	// non-keyframe is rejected and the video receiver runs its IDR recovery.
+	bool reference_lost;
 };
 
 CHIAKI_EXPORT ChiakiErrorCode chiaki_ffmpeg_decoder_init(ChiakiFfmpegDecoder *decoder, ChiakiLog *log,

@@ -47,3 +47,15 @@ If D3D11VA is not available on the machine, the app falls back to the upstream a
 3. Switch from 1080p to 720p.
 4. Try the Fast placebo preset.
 5. Check that the laptop is plugged in and on the "Best performance" power mode.
+
+## Stats overlay
+
+Use the stats overlay to check a change instead of guessing. It is off by default.
+
+- Turn it on or off: press F3 in the stream window, click "Stats" in the stream menu (Ctrl+O, or the controller menu shortcut), or tick Settings > Audio/Wifi > "Stats overlay (F3)". The choice is saved.
+- FPS: frames decoded per second. It should sit near the frame rate you picked (60).
+- BITRATE: the bitrate measured from the stream, in Mbps.
+- LOSS: average packet loss over the last 2 seconds. Above 1 to 2 % on Wi-Fi, lower the bitrate one step or raise the Jitter Buffer.
+- LATENCY: round-trip time to the console, measured once when the session connects. Local Wi-Fi is usually under 10 ms.
+
+The older "Show Stream Stats During Gameplay" setting (upstream panel on the right, with queue depth and dropped frames) still works and can be on at the same time.

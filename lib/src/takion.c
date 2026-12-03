@@ -279,7 +279,7 @@ CHIAKI_EXPORT ChiakiErrorCode chiaki_takion_connect(ChiakiTakion *takion, Chiaki
 	takion->sock_wait_initialized = false;
 
 	// A longer wait for late video packets needs a deeper reorder queue to hold the
-	// packets arriving meanwhile: double the queue for each doubling of the timeout.
+	// packets arriving meanwhile: double the queue for each doubling of the timeout, up to 4096 entries.
 	uint32_t reorder_timeout_ms = info->av_reorder_timeout_ms;
 	if(reorder_timeout_ms == 0)
 		reorder_timeout_ms = CHIAKI_TAKION_AV_REORDER_TIMEOUT_MS_DEFAULT;

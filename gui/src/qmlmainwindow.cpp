@@ -7679,6 +7679,11 @@ bool QmlMainWindow::handleShortcut(QKeyEvent *event)
             else
                 normalTime();
             return true;
+        case Qt::Key_F3:
+            if (!session)
+                break;
+            emit statsOverlayToggleRequested();
+            return true;
         default:
             break;
         }

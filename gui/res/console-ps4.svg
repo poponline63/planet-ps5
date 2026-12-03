@@ -29,7 +29,7 @@
     <path
        id="light_standby"
        d="M 7.93029,9.42447 5.60643,13.3301 c 40.83877,5.1015 81.47527,4.9299 121.92957,0 l 2.323,-3.90563 C 88.2607,5.2167 47.675,5.46897 7.93029,9.42447 Z"
-       style="fill:#a7a7a7;fill-opacity:1;stroke:none;stroke-width:16.7939;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+       style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:16.7939;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
     <path
        id="light_on"
        d="M 7.93029,9.42447 5.60643,13.3301 c 40.83877,5.1015 81.47527,4.9299 121.92957,0 l 2.323,-3.90563 C 88.2607,5.2167 47.675,5.46897 7.93029,9.42447 Z"

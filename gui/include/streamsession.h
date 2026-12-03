@@ -160,6 +160,8 @@ class StreamSession : public QObject
 	Q_PROPERTY(bool muted READ GetMuted WRITE SetMuted NOTIFY MutedChanged)
 	Q_PROPERTY(bool cantDisplay READ GetCantDisplay NOTIFY CantDisplayChanged)
 	Q_PROPERTY(int framesLost READ GetFramesLost NOTIFY FramesLostChanged)
+	Q_PROPERTY(double decodedFps READ GetDecodedFps NOTIFY DecodedFpsChanged)
+	Q_PROPERTY(double rttMs READ GetRttMs NOTIFY RttMsChanged)
 
 	private:
 		SessionLog log;
@@ -183,6 +185,10 @@ class StreamSession : public QObject
 		double average_packet_loss = 0;
 		int32_t frames_lost = 0;
 		int32_t pending_frames_lost = 0;
+		QAtomicInteger<int> decoded_frames_counter{0};
+		QElapsedTimer decoded_fps_clock;
+		double decoded_fps = 0;
+		double rtt_ms = 0;
 		double packet_loss_max = 0;
 		QList<double> packet_loss_history;
 		QAtomicInteger<quint64> decoder_flush_generation{0};
@@ -353,6 +359,8 @@ class StreamSession : public QObject
 		double GetAveragePacketLoss()	{ return average_packet_loss; }
 		quint64 DecoderFlushGeneration() const { return decoder_flush_generation.loadRelaxed(); }
 		int GetFramesLost()		{ return frames_lost; }
+		double GetDecodedFps()		{ return decoded_fps; }
+		double GetRttMs()		{ return rtt_ms; }
 		bool GetMuted()	{ return muted; }
 		void SetMuted(bool enable)	{ if (enable != muted) ToggleMute(); }
 		void SetAudioVolume(int volume) { audio_volume = volume; }
@@ -397,6 +405,8 @@ class StreamSession : public QObject
 		void MeasuredBitrateChanged();
 		void AveragePacketLossChanged();
 		void FramesLostChanged();
+		void DecodedFpsChanged();
+		void RttMsChanged();
 		void MutedChanged();
 		void CantDisplayChanged(bool cant_display);
 		void FecFailure();

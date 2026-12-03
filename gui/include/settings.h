@@ -272,6 +272,8 @@ class Settings : public QObject
 
 		bool GetShowStreamStats() const            { return settings.value("settings/show_stream_stats", false).toBool(); }
 		void SetShowStreamStats(bool enabled)      { settings.setValue("settings/show_stream_stats", enabled); }
+		bool GetPlanetStatsOverlay() const         { return settings.value("settings/planet_stats_overlay", false).toBool(); }
+		void SetPlanetStatsOverlay(bool enabled)   { settings.setValue("settings/planet_stats_overlay", enabled); }
 
 		bool GetStreamerMode() const		{ return settings.value("settings/streamer_mode", false).toBool(); }
 		void SetStreamerMode(bool enabled)	{ settings.setValue("settings/streamer_mode", enabled); }

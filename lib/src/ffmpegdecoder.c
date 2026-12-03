@@ -289,6 +289,13 @@ static void *chiaki_ffmpeg_decoder_thread_func(void *arg)
 		packet->size = 0;
 		chiaki_mutex_unlock(&decoder->mutex);
 
+		if(!sent_ok && work->has_vcl)
+		{
+			chiaki_mutex_lock(&decoder->queue_mutex);
+			decoder->reference_lost = true;
+			chiaki_mutex_unlock(&decoder->queue_mutex);
+		}
+
 		if(sent_ok && !is_header_only)
 		{
 			chiaki_mutex_lock(&decoder->cb_mutex);
@@ -515,6 +522,16 @@ CHIAKI_EXPORT bool chiaki_ffmpeg_decoder_video_sample_cb(uint8_t *buf, size_t bu
 		return false;
 	}
 
+	if(decoder->reference_lost && has_vcl)
+	{
+		decoder->reference_lost = false;
+		if(!is_keyframe)
+		{
+			chiaki_mutex_unlock(&decoder->queue_mutex);
+			return false;
+		}
+	}
+
 	if(decoder->queue_count == CHIAKI_FFMPEG_DECODER_QUEUE_SIZE)
 	{
 		if(is_keyframe)
@@ -587,6 +604,8 @@ CHIAKI_EXPORT bool chiaki_ffmpeg_decoder_video_sample_cb(uint8_t *buf, size_t bu
 				ChiakiFfmpegPacketSlot *victim = &decoder->queue[pos];
 				int32_t victim_lost = victim->frames_lost + ((victim->has_vcl || !victim->has_param_set) ? 1 : 0);
 				bool victim_recovered = victim->frame_recovered;
+				if(victim->has_vcl)
+					decoder->reference_lost = true;
 				chiaki_ffmpeg_decoder_remove_slot_locked(decoder, victim_idx);
 				decoder->queue_overflow_drops++;
 				chiaki_ffmpeg_decoder_attach_lost_locked(decoder, victim_idx, victim_lost, victim_recovered,
@@ -605,7 +624,7 @@ CHIAKI_EXPORT bool chiaki_ffmpeg_decoder_video_sample_cb(uint8_t *buf, size_t bu
 				if(overflow_drops_to_log > 0)
 					CHIAKI_LOGW(decoder->log, "FFmpeg decoder input queue full, dropped %llu frame(s) to bound latency",
 							(unsigned long long)overflow_drops_to_log);
-				return true;
+				return false;
 			}
 		}
 	}

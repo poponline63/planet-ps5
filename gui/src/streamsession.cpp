@@ -708,7 +708,23 @@ StreamSession::StreamSession(const StreamSessionConnectInfo &connect_info, QObje
 			}
 			pending_frames_lost = total;
 		}
+		double rtt = session.rtt_us / 1000.0;
+		if(rtt != rtt_ms)
+		{
+			rtt_ms = rtt;
+			emit RttMsChanged();
+		}
+		if(decoded_fps_clock.elapsed() >= 1000)
+		{
+			double fps = decoded_frames_counter.fetchAndStoreRelaxed(0) * 1000.0 / decoded_fps_clock.restart();
+			if(fps != decoded_fps)
+			{
+				decoded_fps = fps;
+				emit DecodedFpsChanged();
+			}
+		}
 	});
+	decoded_fps_clock.start();
 
 	StartAudioOutDrainThread();
 }
@@ -2809,6 +2825,7 @@ void StreamSession::CancelPsnConnection(bool stop_thread)
 
 void StreamSession::TriggerFfmpegFrameAvailable()
 {
+	decoded_frames_counter.fetchAndAddRelaxed(1);
 	emit FfmpegFrameAvailable();
 	if(measured_bitrate != session.stream_connection.measured_bitrate)
 	{
