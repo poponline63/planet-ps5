@@ -119,7 +119,7 @@ jobs:
           Copy-Item "$sdk\Bin\shaderc_shared.dll" "$dep\bin\" -Force
           Copy-Item "$sdk\Lib\shaderc_shared.lib" "$dep\lib\" -Force
           Copy-Item "$sdk\Include\shaderc" "$dep\include\" -Recurse -Force
-          $prefix = $dep -replace '\','/'
+          $prefix = $dep.Replace([char]92, [char]47)
           @(
             "prefix=$prefix",
             'libdir=${prefix}/lib',
