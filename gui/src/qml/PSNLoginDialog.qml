@@ -303,6 +303,8 @@ DialogView {
             }
 
             TextField {
+                selectionColor: "#A7A7A7"
+                selectedTextColor: "#000000"
                 id: openurl
                 echoMode: Chiaki.settings.streamerMode ? TextInput.Password : TextInput.Normal
                 text: psnurl
@@ -328,6 +330,8 @@ DialogView {
             }
 
             TextField {
+                selectionColor: "#A7A7A7"
+                selectedTextColor: "#000000"
                 id: url
                 echoMode: Chiaki.settings.streamerMode ? TextInput.Password : TextInput.Normal
                 Layout.preferredWidth: 400

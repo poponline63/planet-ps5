@@ -5,6 +5,8 @@ import QtQuick.Controls.Material
 import "controls" as C
 
 Dialog {
+    Material.background: "#1A1A1A"
+    Overlay.modal: Rectangle { color: "#B3000000" }
     id: dialog
     property alias text: label.text
     property var callback
@@ -61,6 +63,7 @@ Dialog {
             Button {
                 text: qsTr("Yes")
                 Material.background: Material.accent
+                Material.foreground: "#000000"
                 flat: true
                 leftPadding: 50
                 onClicked: dialog.accept()
@@ -81,6 +84,7 @@ Dialog {
 
             Button {
                 Material.background: Material.accent
+                Material.foreground: "#000000"
                 text: qsTr("No")
                 flat: true
                 leftPadding: 50

@@ -40,6 +40,7 @@ DialogView {
             columnSpacing: 10
 
         CheckBox {
+            Material.accent: "#5A5A5A"
             id: analogStickMapping
             property bool firstInFocusChain: true
             property bool lastInFocusChain: false
@@ -106,6 +107,7 @@ DialogView {
                                 modelData.physicalButton[0]
                         }
                         Material.background: visualFocus ? Material.accent : undefined
+                        Material.foreground: visualFocus ? "#000000" : undefined
 
                         Component.onDestruction: {
                             if (visualFocus) {
@@ -195,6 +197,7 @@ DialogView {
                                 modelData.physicalButton[1]
                         }
                         Material.background: visualFocus ? Material.accent : undefined
+                        Material.foreground: visualFocus ? "#000000" : undefined
 
                         Component.onDestruction: {
                             if (visualFocus) {
@@ -277,6 +280,8 @@ DialogView {
         }
 
         Dialog {
+            Material.background: "#1A1A1A"
+            Overlay.modal: Rectangle { color: "#B3000000" }
             id: buttonDialog
             property int buttonValue
             property int buttonIndex

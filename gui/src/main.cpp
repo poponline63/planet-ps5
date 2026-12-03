@@ -20,6 +20,8 @@ int main(int argc, char *argv[]) { return real_main(argc, argv); }
 #include <discoverymanager.h>
 #include <qmlmainwindow.h>
 #include <QApplication>
+#include <QFont>
+#include <QIcon>
 #include <QtTypes>
 
 #ifdef CHIAKI_ENABLE_CLI
@@ -146,8 +148,14 @@ int real_main(int argc, char *argv[])
 #ifdef Q_OS_MACOS
 	QGuiApplication::setWindowIcon(QIcon(":/icons/chiaking_macos.svg"));
 #else
-	QGuiApplication::setWindowIcon(QIcon(":/icons/chiaking.svg"));
+	QGuiApplication::setWindowIcon(QIcon(":/icons/planet-icon.png"));
 #endif
+	QFont::insertSubstitutions("Cascadia Mono", {"Consolas", "DejaVu Sans Mono", "Menlo"});
+	{
+		QFont planet_font("Cascadia Mono");
+		planet_font.setStyleHint(QFont::Monospace);
+		QGuiApplication::setFont(planet_font);
+	}
 
 	QCommandLineParser parser;
 	parser.setOptionsAfterPositionalArgumentsMode(QCommandLineParser::ParseAsPositionalArguments);

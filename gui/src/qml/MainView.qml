@@ -95,7 +95,15 @@ Pane {
                 Material.roundedScale: Material.SmallScale
             }
 
-            Item { Layout.fillWidth: true }
+            Label {
+                Layout.fillWidth: true
+                Layout.alignment: Qt.AlignVCenter
+                text: "chiaki-planet"
+                font.pixelSize: 22
+                font.letterSpacing: 2
+                color: Qt.rgba(1, 1, 1, 0.45)
+                elide: Text.ElideRight
+            }
 
             Button {
                 Layout.fillHeight: true
@@ -292,6 +300,7 @@ Pane {
 
                 Label {
                     Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
+                    color: Qt.rgba(1, 1, 1, 0.45)
                     text: {
                         let t = "";
                         if(modelData.duid)
@@ -407,6 +416,7 @@ Pane {
         checked: Chiaki.discoveryEnabled
         onToggled: Chiaki.discoveryEnabled = !Chiaki.discoveryEnabled
         Material.background: Material.accent
+        Material.foreground: "#000000"
     }
 
     Label {
@@ -415,14 +425,109 @@ Pane {
             bottom: parent.bottom
             margins: 20
         }
-        text: Qt.application.version
+        text: "chiaki-planet " + Qt.application.version
+        color: Qt.rgba(1, 1, 1, 0.45)
+    }
+
+    Canvas {
+        id: planetCanvas
+        readonly property string ramp: " .'`,:;-~=+*ox%#&@"
+        readonly property var sun: [0.55, -0.35, 0.76]
+        readonly property int cols: 44
+        property real spin: 0.9
+        property bool painted: false
+        readonly property bool windowShown: !Chiaki.window
+            || (Chiaki.window.visibility !== Window.Minimized && Chiaki.window.visibility !== Window.Hidden)
+        readonly property bool appShown: Qt.application.state !== Qt.ApplicationHidden
+            && Qt.application.state !== Qt.ApplicationSuspended
+        z: -1
+        anchors.centerIn: parent
+        width: Math.min(parent.width, parent.height) * 0.62
+        height: width
+        opacity: 0.0
+        renderStrategy: Canvas.Cooperative
+
+        Behavior on opacity { NumberAnimation { duration: 1200; easing.type: Easing.OutCubic } }
+        Component.onCompleted: opacity = 0.3
+
+        Timer {
+            interval: 100
+            repeat: true
+            running: planetCanvas.visible && planetCanvas.windowShown && planetCanvas.appShown
+                && consolePane.StackView.status === StackView.Active
+            onTriggered: {
+                planetCanvas.spin += 0.018;
+                planetCanvas.requestPaint();
+            }
+        }
+
+        function land(x, y, z) {
+            return Math.sin(2.9 * x + 0.4) + Math.sin(3.7 * y + 1.1)
+                + Math.sin(4.3 * z - 0.6) + 0.45 * Math.sin(7.1 * x + 5.2 * z);
+        }
+
+        function sphere(ctx, cx, cy, radius, n, rotY, rotX, moon) {
+            const cw = 2 * radius / n;
+            const ch = cw * 1.6;
+            const rows = Math.ceil(2 * radius / ch);
+            const top = cy - rows * ch / 2;
+            const cyA = Math.cos(rotY), syA = Math.sin(rotY);
+            const cxA = Math.cos(rotX), sxA = Math.sin(rotX);
+            ctx.font = Math.max(6, Math.floor(cw * 1.55)) + "px 'Cascadia Mono', Consolas, monospace";
+            for (let r = 0; r < rows; r++) {
+                const py = (top + (r + 0.5) * ch - cy) / radius;
+                for (let c = 0; c < n; c++) {
+                    const px = ((c + 0.5) * cw - radius) / radius;
+                    const rr = px * px + py * py;
+                    if (rr > 1)
+                        continue;
+                    const z = Math.sqrt(1 - rr);
+                    const y1 = py * cxA - z * sxA;
+                    const z1 = py * sxA + z * cxA;
+                    const x1 = px * cyA + z1 * syA;
+                    const z2 = -px * syA + z1 * cyA;
+                    let lit = Math.max(0, x1 * sun[0] + y1 * sun[1] + z2 * sun[2]);
+                    if (moon)
+                        lit = Math.min(1, lit * 0.85 + Math.sin(6 * x1 + 3 * y1) * Math.sin(5 * z2) * 0.08);
+                    else if (land(x1, y1, z2) > 0.15)
+                        lit = Math.min(1, lit * 1.15 + 0.12);
+                    else
+                        lit *= 0.42;
+                    if (lit < 0.06)
+                        lit = rr > 0.72 ? 0.06 : 0;
+                    if (lit <= 0)
+                        continue;
+                    ctx.globalAlpha = 0.35 + lit * 0.65;
+                    ctx.fillText(ramp.charAt(Math.min(ramp.length - 1, Math.floor(lit * ramp.length))),
+                                 cx - radius + (c + 0.5) * cw, top + (r + 0.5) * ch);
+                }
+            }
+        }
+
+        onPaint: {
+            const ctx = getContext("2d");
+            ctx.reset();
+            ctx.fillStyle = "#FFFFFF";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            const radius = width * 0.38;
+            sphere(ctx, width * 0.46, height * 0.54, radius, cols, spin, -0.22, false);
+            const orbit = spin * 0.55;
+            if (Math.sin(orbit) > -0.15)
+                sphere(ctx, width * (0.5 + 0.4 * Math.cos(orbit)), height * (0.15 + 0.04 * Math.sin(orbit)),
+                       radius * 0.24, 9, spin * 2.2, 0.3, true);
+            ctx.globalAlpha = 1;
+            painted = true;
+        }
     }
 
     Image {
         id: logoImage
+        z: -1
         anchors.centerIn: parent
-        source: "qrc:/icons/chiaking-logo-white.svg"
+        source: "qrc:/icons/planet-logo.png"
         sourceSize: Qt.size(Math.min(parent.width, parent.height) / 2, Math.min(parent.width, parent.height) / 2)
+        visible: !planetCanvas.painted
 
         PropertyAnimation {
             target: logoImage

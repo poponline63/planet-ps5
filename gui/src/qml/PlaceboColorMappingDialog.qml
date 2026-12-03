@@ -66,26 +66,31 @@ DialogView {
             }
 
             TabButton {
+                Material.foreground: "#A7A7A7"
                 text: qsTr("Gamut Mapping 1")
                 focusPolicy: Qt.NoFocus
             }
 
             TabButton {
+                Material.foreground: "#A7A7A7"
                 text: qsTr("Gamut Mapping 2")
                 focusPolicy: Qt.NoFocus
             }
 
             TabButton {
+                Material.foreground: "#A7A7A7"
                 text: qsTr("Tone-mapping 1")
                 focusPolicy: Qt.NoFocus
             }
 
             TabButton {
+                Material.foreground: "#A7A7A7"
                 text: qsTr("Tone-mapping 2")
                 focusPolicy: Qt.NoFocus
             }
 
            TabButton {
+               Material.foreground: "#A7A7A7"
                 text: qsTr("Tone-mapping 3")
                 focusPolicy: Qt.NoFocus
             }

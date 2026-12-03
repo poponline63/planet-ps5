@@ -456,7 +456,7 @@ static const QMap<ChiakiVideoResolutionPreset, QString> resolutions = {
 
 static const ChiakiVideoResolutionPreset resolution_default_ps4 = CHIAKI_VIDEO_RESOLUTION_PRESET_720p;
 static const ChiakiVideoResolutionPreset resolution_default_ps5_local = CHIAKI_VIDEO_RESOLUTION_PRESET_1080p;
-static const ChiakiVideoResolutionPreset resolution_default_ps5_remote = CHIAKI_VIDEO_RESOLUTION_PRESET_720p;
+static const ChiakiVideoResolutionPreset resolution_default_ps5_remote = CHIAKI_VIDEO_RESOLUTION_PRESET_1080p;
 
 ChiakiVideoResolutionPreset Settings::GetResolutionLocalPS4() const
 {
@@ -805,7 +805,12 @@ void Settings::SetAutoConnectHost(const QByteArray &mac)
 
 QString Settings::GetHardwareDecoder() const
 {
+#if defined(Q_OS_WIN)
+	// chiaki-planet: prefer D3D11VA when nothing is saved; falls back to auto if unavailable.
+	return settings.value("settings/hw_decoder", "d3d11va").toString();
+#else
 	return settings.value("settings/hw_decoder", "auto").toString();
+#endif
 }
 
 void Settings::SetHardwareDecoder(const QString &hw_decoder)
@@ -1093,6 +1098,9 @@ void Settings::SetPsnAccountId(QString account_id)
 	settings.setValue("settings/psn_account_id", account_id);
 }
 
+// chiaki-planet: auto bitrate for local 1080p streams (upstream preset is 15000).
+static const unsigned int planet_local_1080p_bitrate = 18000;
+
 ChiakiConnectVideoProfile Settings::GetVideoProfileLocalPS4()
 {
 	ChiakiConnectVideoProfile profile = {};
@@ -1100,6 +1108,8 @@ ChiakiConnectVideoProfile Settings::GetVideoProfileLocalPS4()
 	unsigned int bitrate = GetBitrateLocalPS4();
 	if(bitrate)
 		profile.bitrate = bitrate;
+	else if(GetResolutionLocalPS4() == CHIAKI_VIDEO_RESOLUTION_PRESET_1080p)
+		profile.bitrate = planet_local_1080p_bitrate;
 	profile.codec = GetCodecPS4();
 	return profile;
 }
@@ -1122,6 +1132,8 @@ ChiakiConnectVideoProfile Settings::GetVideoProfileLocalPS5()
 	unsigned int bitrate = GetBitrateLocalPS5();
 	if(bitrate)
 		profile.bitrate = bitrate;
+	else if(GetResolutionLocalPS5() == CHIAKI_VIDEO_RESOLUTION_PRESET_1080p)
+		profile.bitrate = planet_local_1080p_bitrate;
 	profile.codec = GetCodecLocalPS5();
 	return profile;
 }

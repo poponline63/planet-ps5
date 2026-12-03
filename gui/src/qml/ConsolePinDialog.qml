@@ -32,6 +32,8 @@ DialogView {
                         }
 
                         TextField {
+                            selectionColor: "#A7A7A7"
+                            selectedTextColor: "#000000"
                             id: pin
                             validator: RegularExpressionValidator { regularExpression: /[0-9]{4}/ }
                             echoMode: Chiaki.settings.streamerMode ? TextInput.Password : TextInput.Normal

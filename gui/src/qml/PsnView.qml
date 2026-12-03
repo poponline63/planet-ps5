@@ -138,6 +138,8 @@ Rectangle {
     }
 
     Dialog {
+        Material.background: "#1A1A1A"
+        Overlay.modal: Rectangle { color: "#B3000000" }
         id: sessionPinDialog
         parent: Overlay.overlay
         x: Math.round((root.width - width) / 2)
@@ -162,6 +164,8 @@ Rectangle {
         Material.roundedScale: Material.MediumScale
 
         TextField {
+            selectionColor: "#A7A7A7"
+            selectedTextColor: "#000000"
             id: pinField
             echoMode: Chiaki.settings.streamerMode ? TextInput.Password : TextInput.Normal
             implicitWidth: 200
