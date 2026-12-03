@@ -17,6 +17,7 @@ Item {
     property list<Item> restoreFocusItems
     readonly property bool useSeparateMenuWindow: Chiaki.window.runtimeRendererBackend === 1
     readonly property int streamMenuHeight: 200
+    readonly property bool planetStatsVisible: Chiaki.settings.planetStatsOverlay && Chiaki.session && !(menuController.open || menuController.closing) && !sessionLoading && !sessionError && !(Chiaki.settings.audioVideoDisabled & 0x02)
     readonly property bool streamStatsVisible: Chiaki.settings.showStreamStats && Chiaki.session && !(menuController.open || menuController.closing) && !sessionLoading && !sessionError && !(Chiaki.settings.audioVideoDisabled & 0x02)
     property int separateMenuX: 0
     property int separateMenuY: 0
@@ -546,8 +547,22 @@ Item {
                 checked: Chiaki.session && !Chiaki.session.muted
                 onToggled: Chiaki.session.muted = !Chiaki.session.muted
                 KeyNavigation.left: volumeSlider
-                KeyNavigation.right: zoomButton
+                KeyNavigation.right: statsOverlayButton
                 Keys.onReturnPressed: toggled()
+                Keys.onEscapePressed: menuController.close()
+            }
+
+            ToolButton {
+                id: statsOverlayButton
+                Layout.rightMargin: 20
+                text: qsTr("Stats")
+                padding: 10
+                checkable: false
+                checked: Chiaki.settings.planetStatsOverlay
+                onClicked: Chiaki.settings.planetStatsOverlay = !Chiaki.settings.planetStatsOverlay
+                KeyNavigation.left: muteButton
+                KeyNavigation.right: zoomButton
+                Keys.onReturnPressed: clicked()
                 Keys.onEscapePressed: menuController.close()
             }
 
@@ -558,7 +573,7 @@ Item {
                 checkable: true
                 checked: Chiaki.window.videoMode == ChiakiWindow.VideoMode.Zoom
                 onToggled: Chiaki.window.videoMode = Chiaki.window.videoMode == ChiakiWindow.VideoMode.Zoom ? ChiakiWindow.VideoMode.Normal : ChiakiWindow.VideoMode.Zoom
-                KeyNavigation.left: muteButton
+                KeyNavigation.left: statsOverlayButton
                 KeyNavigation.right: {
                     if(Chiaki.window.videoMode == ChiakiWindow.VideoMode.Zoom)
                         zoomFactor
@@ -881,6 +896,54 @@ Item {
             anchors.fill: parent
             active: !useSeparateMenuWindow
             sourceComponent: menuContentComponent
+        }
+    }
+
+    C.PlanetStatsOverlay {
+        id: inlinePlanetStats
+        anchors {
+            left: parent.left
+            top: parent.top
+            margins: 12
+        }
+        z: 10
+        visible: planetStatsVisible && !useSeparateMenuWindow
+        fps: Chiaki.session ? Chiaki.session.decodedFps : 0
+        bitrateMbps: Chiaki.session ? Chiaki.session.measuredBitrate : 0
+        packetLoss: Chiaki.session ? Chiaki.session.averagePacketLoss : 0
+        rttMs: Chiaki.session ? Chiaki.session.rttMs : 0
+    }
+
+    // The Vulkan renderer draws over the QML scene, so the panel gets its own small window there.
+    Window {
+        id: separatePlanetStatsWindow
+        transientParent: view.hostWindow
+        flags: Qt.Tool | Qt.FramelessWindowHint | Qt.WindowDoesNotAcceptFocus | Qt.WindowTransparentForInput
+        color: "transparent"
+        x: separateStatsX + 12
+        y: separateStatsY + 12
+        width: separatePlanetStats.implicitWidth
+        height: separatePlanetStats.implicitHeight
+        visible: planetStatsVisible && useSeparateMenuWindow && !!view.hostWindow && view.hostWindow.active
+        onVisibleChanged: {
+            if (visible)
+                view.updateSeparateMenuGeometry();
+        }
+
+        C.PlanetStatsOverlay {
+            id: separatePlanetStats
+            anchors.fill: parent
+            fps: Chiaki.session ? Chiaki.session.decodedFps : 0
+            bitrateMbps: Chiaki.session ? Chiaki.session.measuredBitrate : 0
+            packetLoss: Chiaki.session ? Chiaki.session.averagePacketLoss : 0
+            rttMs: Chiaki.session ? Chiaki.session.rttMs : 0
+        }
+    }
+
+    Connections {
+        target: Chiaki.window
+        function onStatsOverlayToggleRequested() {
+            Chiaki.settings.planetStatsOverlay = !Chiaki.settings.planetStatsOverlay;
         }
     }
 

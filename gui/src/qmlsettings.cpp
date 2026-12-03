@@ -111,6 +111,17 @@ void QmlSettings::setShowStreamStats(bool enabled)
     emit showStreamStatsChanged();
 }
 
+bool QmlSettings::planetStatsOverlay() const
+{
+    return settings->GetPlanetStatsOverlay();
+}
+
+void QmlSettings::setPlanetStatsOverlay(bool enabled)
+{
+    settings->SetPlanetStatsOverlay(enabled);
+    emit planetStatsOverlayChanged();
+}
+
 bool QmlSettings::streamerMode() const
 {
     return settings->GetStreamerMode();
@@ -1909,6 +1920,7 @@ void QmlSettings::refreshAllKeys()
     emit allowJoystickBackgroundEventsChanged();
     emit startMicUnmutedChanged();
     emit showStreamStatsChanged();
+    emit planetStatsOverlayChanged();
     emit streamerModeChanged();
 #ifdef CHIAKI_GUI_ENABLE_STEAMDECK_NATIVE
     emit verticalDeckChanged();

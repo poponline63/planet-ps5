@@ -214,7 +214,13 @@ jobs:
           Copy-Item README.md chiaki-planet-Win\README.md
           Copy-Item -Recurse LICENSES chiaki-planet-Win\LICENSES
           Copy-Item docs\PLANET-RECOMMENDED-SETTINGS.md chiaki-planet-Win\PLANET-RECOMMENDED-SETTINGS.md
-          $RELEASE_PACKAGE_FILE = "chiaki-planet-v1.1-win_x64-portable.zip"
+          if ("${{ github.ref_type }}" -eq "tag" -and "${{ github.ref_name }}" -like "chiaki-planet-v*") {
+            $PLANET_TAG = "${{ github.ref_name }}"
+          } else {
+            $PLANET_TAG = "chiaki-planet-v" + (Get-Content PLANET_VERSION -TotalCount 1).Trim()
+          }
+          echo "PLANET_TAG=$PLANET_TAG" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
+          $RELEASE_PACKAGE_FILE = "$PLANET_TAG-win_x64-portable.zip"
           Compress-Archive chiaki-planet-Win $RELEASE_PACKAGE_FILE
           $release_filepath = Get-ChildItem $RELEASE_PACKAGE_FILE | %{$_[0].FullName}
           echo "RELEASE_PACKAGE_PATH=$release_filepath" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
@@ -222,7 +228,7 @@ jobs:
       - name: Upload chiaki-planet Artifact
         uses: actions/upload-artifact@v7
         with:
-          name: chiaki-planet-win_x64-portable
+          name: ${{ env.PLANET_TAG }}-win_x64-portable
           path: ${{ env.RELEASE_PACKAGE_PATH }}
           if-no-files-found: error
           retention-days: 30
