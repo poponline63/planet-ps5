@@ -1,4 +1,4 @@
-name: Build chiaki-planet Windows x64 portable
+name: Build Planet PS5 Windows x64 portable
 
 on:
   workflow_dispatch:
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build-win_x64:
-    name: Build chiaki-planet win_x64 portable (VC)
+    name: Build Planet PS5 win_x64 portable (VC)
     runs-on: windows-latest
     env:
       CC: clang-cl.exe
@@ -192,40 +192,40 @@ jobs:
 
       - name: Prepare Qt deployment package
         run: |
-          mkdir chiaki-planet-Win
-          cp build\gui\chiaki.exe chiaki-planet-Win
-          cp build\third-party\cpp-steam-tools\cpp-steam-tools.dll chiaki-planet-Win
+          mkdir planet-ps5-Win
+          cp build\gui\chiaki.exe planet-ps5-Win
+          cp build\third-party\cpp-steam-tools\cpp-steam-tools.dll planet-ps5-Win
           cp scripts\qtwebengine_import.qml gui\src\qml\
-          Copy-Item "${env:VCPKG_INSTALLED_DIR}\${{ env.triplet }}\bin\*.dll" chiaki-planet-Win
-          cp "${{ github.workspace }}\${{ env.dep_folder }}\bin\SDL2.dll" chiaki-planet-Win
-          cp "${{ github.workspace }}\${{ env.dep_folder }}\bin\SDL3.dll" chiaki-planet-Win
-          cp "${{ github.workspace }}\${{ env.dep_folder }}\bin\swresample-*.dll" chiaki-planet-Win
-          cp "${{ github.workspace }}\${{ env.dep_folder }}\bin\avcodec-*.dll" chiaki-planet-Win
-          cp "${{ github.workspace }}\${{ env.dep_folder }}\bin\avutil-*.dll" chiaki-planet-Win
-          cp "${{ github.workspace }}\${{ env.dep_folder }}\bin\avformat-*.dll" chiaki-planet-Win
-          cp "${{ github.workspace }}\${{ env.dep_folder }}\bin\libplacebo-*.dll" chiaki-planet-Win
-          cp "${{ github.workspace }}\${{ env.dep_folder }}\bin\shaderc_shared.dll" chiaki-planet-Win
-          cp "${{ github.workspace }}\${{ env.dep_folder }}\bin\spirv-cross-c-shared.dll" chiaki-planet-Win
-          windeployqt.exe --no-translations --qmldir=gui\src\qml --release chiaki-planet-Win\chiaki.exe
+          Copy-Item "${env:VCPKG_INSTALLED_DIR}\${{ env.triplet }}\bin\*.dll" planet-ps5-Win
+          cp "${{ github.workspace }}\${{ env.dep_folder }}\bin\SDL2.dll" planet-ps5-Win
+          cp "${{ github.workspace }}\${{ env.dep_folder }}\bin\SDL3.dll" planet-ps5-Win
+          cp "${{ github.workspace }}\${{ env.dep_folder }}\bin\swresample-*.dll" planet-ps5-Win
+          cp "${{ github.workspace }}\${{ env.dep_folder }}\bin\avcodec-*.dll" planet-ps5-Win
+          cp "${{ github.workspace }}\${{ env.dep_folder }}\bin\avutil-*.dll" planet-ps5-Win
+          cp "${{ github.workspace }}\${{ env.dep_folder }}\bin\avformat-*.dll" planet-ps5-Win
+          cp "${{ github.workspace }}\${{ env.dep_folder }}\bin\libplacebo-*.dll" planet-ps5-Win
+          cp "${{ github.workspace }}\${{ env.dep_folder }}\bin\shaderc_shared.dll" planet-ps5-Win
+          cp "${{ github.workspace }}\${{ env.dep_folder }}\bin\spirv-cross-c-shared.dll" planet-ps5-Win
+          windeployqt.exe --no-translations --qmldir=gui\src\qml --release planet-ps5-Win\chiaki.exe
 
-      - name: Package chiaki-planet
+      - name: Package Planet PS5
         run: |
-          Copy-Item COPYING chiaki-planet-Win\COPYING.txt
-          Copy-Item README.md chiaki-planet-Win\README.md
-          Copy-Item -Recurse LICENSES chiaki-planet-Win\LICENSES
-          Copy-Item docs\PLANET-RECOMMENDED-SETTINGS.md chiaki-planet-Win\PLANET-RECOMMENDED-SETTINGS.md
-          if ("${{ github.ref_type }}" -eq "tag" -and "${{ github.ref_name }}" -like "chiaki-planet-v*") {
+          Copy-Item COPYING planet-ps5-Win\COPYING.txt
+          Copy-Item README.md planet-ps5-Win\README.md
+          Copy-Item -Recurse LICENSES planet-ps5-Win\LICENSES
+          Copy-Item docs\PLANET-RECOMMENDED-SETTINGS.md planet-ps5-Win\PLANET-RECOMMENDED-SETTINGS.md
+          if ("${{ github.ref_type }}" -eq "tag" -and "${{ github.ref_name }}" -like "planet-ps5-v*") {
             $PLANET_TAG = "${{ github.ref_name }}"
           } else {
-            $PLANET_TAG = "chiaki-planet-v" + (Get-Content PLANET_VERSION -TotalCount 1).Trim()
+            $PLANET_TAG = "planet-ps5-v" + (Get-Content PLANET_VERSION -TotalCount 1).Trim()
           }
           echo "PLANET_TAG=$PLANET_TAG" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
           $RELEASE_PACKAGE_FILE = "$PLANET_TAG-win_x64-portable.zip"
-          Compress-Archive chiaki-planet-Win $RELEASE_PACKAGE_FILE
+          Compress-Archive planet-ps5-Win $RELEASE_PACKAGE_FILE
           $release_filepath = Get-ChildItem $RELEASE_PACKAGE_FILE | %{$_[0].FullName}
           echo "RELEASE_PACKAGE_PATH=$release_filepath" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf8 -Append
 
-      - name: Upload chiaki-planet Artifact
+      - name: Upload Planet PS5 Artifact
         uses: actions/upload-artifact@v7
         with:
           name: ${{ env.PLANET_TAG }}-win_x64-portable

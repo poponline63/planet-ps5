@@ -14,7 +14,7 @@ Pane {
         {
             root.initialAsk = true;
             if(Chiaki.settings.addSteamShortcutAsk && (typeof Chiaki.createSteamShortcut === "function"))
-                root.showRemindDialog(qsTr("Official Steam artwork + controller layout"), qsTr("Would you like to either create a new non-Steam game for chiaki-ng\nor update an existing non-Steam game with the official artwork and controller layout?") + "\n\n" + qsTr("(Note: If you select no now and want to do this later, click the button or press R3 from the main menu.)"), false, () => root.showSteamShortcutDialog(true));
+                root.showRemindDialog(qsTr("Official Steam artwork + controller layout"), qsTr("Would you like to either create a new non-Steam game for Planet PS5\nor update an existing non-Steam game with the official artwork and controller layout?") + "\n\n" + qsTr("(Note: If you select no now and want to do this later, click the button or press R3 from the main menu.)"), false, () => root.showSteamShortcutDialog(true));
             else if(Chiaki.settings.remotePlayAsk)
             {
                 if(!Chiaki.settings.psnRefreshToken || !Chiaki.settings.psnAuthToken || !Chiaki.settings.psnAuthTokenExpiry || !Chiaki.settings.psnAccountId)
@@ -98,7 +98,7 @@ Pane {
             Label {
                 Layout.fillWidth: true
                 Layout.alignment: Qt.AlignVCenter
-                text: "chiaki-planet"
+                text: "Planet PS5"
                 font.pixelSize: 22
                 font.letterSpacing: 2
                 color: Qt.rgba(1, 1, 1, 0.45)
@@ -425,7 +425,7 @@ Pane {
             bottom: parent.bottom
             margins: 20
         }
-        text: "chiaki-planet " + Qt.application.version
+        text: "Planet PS5 " + Qt.application.version
         color: Qt.rgba(1, 1, 1, 0.45)
     }
 

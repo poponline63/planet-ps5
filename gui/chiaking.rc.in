@@ -21,14 +21,14 @@ BEGIN
     BEGIN
         BLOCK "080904b0"
         BEGIN
-            VALUE "Comments", "chiaki-planet: reskinned fork of chiaki-ng (AGPL-3.0)"
+            VALUE "Comments", "Planet PS5: reskinned fork of chiaki-ng (AGPL-3.0)"
             VALUE "CompanyName", "Stret Pea"
-            VALUE "FileDescription", "Open-Source PlayStation Remote Play App"
+            VALUE "FileDescription", "Planet PS5"
             VALUE "FileVersion", VER_FILEVERSION_STR
-            VALUE "InternalName", "chiaki-ng"
-            VALUE "LegalCopyright", "AGPLv3 Stret Pea 2022, chiaki-planet fork"
+            VALUE "InternalName", "chiaki"
+            VALUE "LegalCopyright", "AGPLv3 Stret Pea 2022, Planet PS5 fork"
             VALUE "OriginalFilename", "chiaki.exe"
-            VALUE "ProductName", "chiaki-planet"
+            VALUE "ProductName", "Planet PS5"
             VALUE "ProductVersion", VER_PRODUCTVERSION_STR
         END
     END
