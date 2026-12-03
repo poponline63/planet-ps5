@@ -7682,7 +7682,8 @@ bool QmlMainWindow::handleShortcut(QKeyEvent *event)
         case Qt::Key_F3:
             if (!session)
                 break;
-            emit statsOverlayToggleRequested();
+            if (!event->isAutoRepeat())
+                emit statsOverlayToggleRequested();
             return true;
         default:
             break;

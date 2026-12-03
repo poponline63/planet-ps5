@@ -527,6 +527,7 @@ CHIAKI_EXPORT bool chiaki_ffmpeg_decoder_video_sample_cb(uint8_t *buf, size_t bu
 		decoder->reference_lost = false;
 		if(!is_keyframe)
 		{
+			decoder->pending_frames_lost += frames_lost + 1;
 			chiaki_mutex_unlock(&decoder->queue_mutex);
 			return false;
 		}
@@ -659,7 +660,8 @@ CHIAKI_EXPORT bool chiaki_ffmpeg_decoder_video_sample_cb(uint8_t *buf, size_t bu
 	memcpy(slot->buf, buf, buf_size);
 	memset(slot->buf + buf_size, 0, AV_INPUT_BUFFER_PADDING_SIZE);
 	slot->data_size = buf_size;
-	slot->frames_lost = frames_lost;
+	slot->frames_lost = frames_lost + decoder->pending_frames_lost;
+	decoder->pending_frames_lost = 0;
 	slot->frame_recovered = frame_recovered;
 	slot->has_param_set = has_param_set;
 	slot->is_keyframe = is_keyframe;

@@ -81,6 +81,7 @@ struct chiaki_ffmpeg_decoder_t
 	// Set when an already accepted frame is dropped or fails to decode, so the next
 	// non-keyframe is rejected and the video receiver runs its IDR recovery.
 	bool reference_lost;
+	int32_t pending_frames_lost; // frames rejected while recovering, added to the next queued frame
 };
 
 CHIAKI_EXPORT ChiakiErrorCode chiaki_ffmpeg_decoder_init(ChiakiFfmpegDecoder *decoder, ChiakiLog *log,
