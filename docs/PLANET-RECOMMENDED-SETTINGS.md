@@ -1,10 +1,10 @@
-# chiaki-planet: recommended settings for a laptop on Wi-Fi
+# Planet PS5: recommended settings for a laptop on Wi-Fi
 
-These are suggestions, not forced. chiaki-planet only changes defaults that apply when no setting has been saved yet. Anything you already set in chiaki-ng (stored under `HKCU\Software\Chiaki`) keeps its value.
+These are suggestions, not forced. Planet PS5 only changes defaults that apply when no setting has been saved yet. Anything you already set in chiaki-ng (stored under `HKCU\Software\Chiaki`) keeps its value.
 
-## What chiaki-planet uses by default
+## What Planet PS5 uses by default
 
-| Setting | chiaki-planet default | Upstream default |
+| Setting | Planet PS5 default | Upstream default |
 |---|---|---|
 | PS5 resolution (local) | 1080p | 1080p |
 | PS5 resolution (remote / PSN) | 1080p | 720p |
