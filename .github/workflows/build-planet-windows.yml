@@ -11,6 +11,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: planet-windows-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-win_x64:
     name: Build chiaki-planet win_x64 portable (VC)
@@ -65,6 +69,8 @@ jobs:
           host: 'windows'
           target: 'desktop'
           modules: 'qtwebengine qtpositioning qtwebchannel qtwebsockets qtserialport'
+          # aqtinstall 3.3.0 cannot read the Qt 6.12 repository layout; master has the fix.
+          aqtsource: 'git+https://github.com/miurahr/aqtinstall.git@4c759852b1108cc801d8e24979136b895b5155d4'
 
       - name: Install pip dependencies
         run: |
@@ -194,6 +200,7 @@ jobs:
         run: |
           Copy-Item COPYING chiaki-planet-Win\COPYING.txt
           Copy-Item README.md chiaki-planet-Win\README.md
+          Copy-Item -Recurse LICENSES chiaki-planet-Win\LICENSES
           Copy-Item docs\PLANET-RECOMMENDED-SETTINGS.md chiaki-planet-Win\PLANET-RECOMMENDED-SETTINGS.md
           $RELEASE_PACKAGE_FILE = "chiaki-planet-v1.0-win_x64-portable.zip"
           Compress-Archive chiaki-planet-Win $RELEASE_PACKAGE_FILE

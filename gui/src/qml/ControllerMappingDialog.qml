@@ -40,6 +40,7 @@ DialogView {
             columnSpacing: 10
 
         CheckBox {
+            Material.accent: "#5A5A5A"
             id: analogStickMapping
             property bool firstInFocusChain: true
             property bool lastInFocusChain: false

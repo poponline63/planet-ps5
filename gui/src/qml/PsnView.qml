@@ -164,6 +164,8 @@ Rectangle {
         Material.roundedScale: Material.MediumScale
 
         TextField {
+            selectionColor: "#A7A7A7"
+            selectedTextColor: "#000000"
             id: pinField
             echoMode: Chiaki.settings.streamerMode ? TextInput.Password : TextInput.Normal
             implicitWidth: 200

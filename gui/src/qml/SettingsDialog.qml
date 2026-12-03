@@ -174,6 +174,7 @@ DialogView {
                 topMargin: 5
             }
             TabButton {
+                Material.foreground: "#A7A7A7"
                 id: general
                 text: qsTr("General")
                 focusPolicy: Qt.NoFocus
@@ -192,6 +193,7 @@ DialogView {
             }
 
             TabButton {
+                Material.foreground: "#A7A7A7"
                 id: video
                 text: qsTr("Video")
                 focusPolicy: Qt.NoFocus
@@ -222,6 +224,7 @@ DialogView {
             }
 
             TabButton {
+                Material.foreground: "#A7A7A7"
                 id: stream
                 text: qsTr("Stream")
                 focusPolicy: Qt.NoFocus
@@ -252,6 +255,7 @@ DialogView {
             }
 
             TabButton {
+                Material.foreground: "#A7A7A7"
                 text: qsTr("Audio/Wifi")
                 id: audio
                 focusPolicy: Qt.NoFocus
@@ -282,6 +286,7 @@ DialogView {
             }
 
             TabButton {
+                Material.foreground: "#A7A7A7"
                 text: qsTr("Consoles")
                 id: consoles
                 focusPolicy: Qt.NoFocus
@@ -312,6 +317,7 @@ DialogView {
             }
 
             TabButton {
+                Material.foreground: "#A7A7A7"
                 text: qsTr("Keys")
                 id: keys
                 focusPolicy: Qt.NoFocus
@@ -342,6 +348,7 @@ DialogView {
             }
 
             TabButton {
+                Material.foreground: "#A7A7A7"
                 text: qsTr("Controllers")
                 id: controllers
                 focusPolicy: Qt.NoFocus
@@ -372,6 +379,7 @@ DialogView {
             }
 
             TabButton {
+                Material.foreground: "#A7A7A7"
                 text: qsTr("Remote")
                 id: remote
                 focusPolicy: Qt.NoFocus
@@ -402,6 +410,7 @@ DialogView {
             }
 
             TabButton {
+                Material.foreground: "#A7A7A7"
                 text: qsTr("Config")
                 id: config
                 focusPolicy: Qt.NoFocus
@@ -765,7 +774,10 @@ DialogView {
                             id: hwDecoderCombo
                             Layout.preferredWidth: 220
                             model: Chiaki.settings.availableDecoders
-                            currentIndex: Math.max(0, model.indexOf(Chiaki.settings.decoder))
+                            currentIndex: {
+                                const i = model.indexOf(Chiaki.settings.decoder);
+                                return i >= 0 ? i : (Chiaki.settings.decoder ? Math.max(0, model.indexOf("auto")) : 0);
+                            }
                             KeyNavigation.priority: KeyNavigation.BeforeItem
                             KeyNavigation.up: hwDecoderCombo
                             KeyNavigation.right: zeroCopyCheck
@@ -1231,7 +1243,7 @@ DialogView {
                     C.ComboBox {
                         id: resolutionRemotePS5
                         Layout.preferredWidth: 400
-                        model: [qsTr("360p"), qsTr("540p"), qsTr("720p (Default)"), qsTr("1080p")]
+                        model: [qsTr("360p"), qsTr("540p"), qsTr("720p"), qsTr("1080p (Default)")]
                         currentIndex: Chiaki.settings.resolutionRemotePS5 - 1
                         onActivated: (index) => {
                             Chiaki.settings.resolutionRemotePS5 = index + 1
@@ -1340,7 +1352,7 @@ DialogView {
                             case 1: rate = 2; break; // 360p
                             case 2: rate = 6; break; // 540p
                             case 3: rate = 10; break; // 720p
-                            case 4: rate = 15; break; // 1080p
+                            case 4: rate = 18; break; // 1080p
                             }
                             return rate;
                         }
@@ -1406,7 +1418,7 @@ DialogView {
                             case 1: rate = 2; break; // 360p
                             case 2: rate = 6; break; // 540p
                             case 3: rate = 10; break; // 720p
-                            case 4: rate = 15; break; // 1080p
+                            case 4: rate = 18; break; // 1080p
                             }
                             return rate;
                         }
@@ -1927,6 +1939,7 @@ DialogView {
                                 leftPadding: autoConnectButton.width + 40
 
                                 CheckBox {
+                                    Material.accent: "#5A5A5A"
                                     property bool firstInFocusChain: false
                                     property bool lastInFocusChain: false
                                     property bool lastDownInFocusChain: index > consolesView.count + hiddenConsolesView.count - 2
@@ -2278,6 +2291,7 @@ DialogView {
                         }
 
                         CheckBox {
+                            Material.accent: "#5A5A5A"
                             text: qsTr("Keyboard as controller")
                             checked: {
                                 Chiaki.settings.keyboardEnabled
@@ -2287,7 +2301,7 @@ DialogView {
                             property bool firstInFocusChain: false
                             property bool lastInFocusChain: false
                             Material.roundedScale: Material.SmallScale
-                            Material.background: visualFocus ? Material.accent : undefined
+                            Material.background: visualFocus ? "#FFFFFF" : undefined
                             Material.foreground: visualFocus ? "#000000" : undefined
                             onActiveFocusChanged: if (activeFocus) keysFlick.ensureItemVisible(this)
 
@@ -2351,6 +2365,7 @@ DialogView {
                             }
                         }
                         CheckBox {
+                            Material.accent: "#5A5A5A"
                             text: qsTr("Enable Mouse Touchpad")
                             checked: {
                                 Chiaki.settings.mouseTouchEnabled
@@ -2360,7 +2375,7 @@ DialogView {
                             property bool firstInFocusChain: false
                             property bool lastInFocusChain: false
                             Material.roundedScale: Material.SmallScale
-                            Material.background: visualFocus ? Material.accent : undefined
+                            Material.background: visualFocus ? "#FFFFFF" : undefined
                             Material.foreground: visualFocus ? "#000000" : undefined
                             onActiveFocusChanged: if (activeFocus) keysFlick.ensureItemVisible(this)
 

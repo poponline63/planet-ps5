@@ -7,7 +7,7 @@ Button {
     property bool lastInFocusChain: false
     property bool sendOutput: false
 
-    Material.background: visualFocus ? Material.accent : undefined
+    Material.background: visualFocus ? Material.accent : "#262626"
     Material.foreground: visualFocus ? "#000000" : undefined
 
     Component.onDestruction: {

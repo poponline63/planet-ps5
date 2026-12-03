@@ -41,41 +41,49 @@ DialogView {
             }
 
             TabButton {
+                Material.foreground: "#A7A7A7"
                 text: qsTr("Config")
                 focusPolicy: Qt.NoFocus
             }
 
             TabButton {
+                Material.foreground: "#A7A7A7"
                 text: qsTr("Scaling")
                 focusPolicy: Qt.NoFocus
             }
 
             TabButton {
+                Material.foreground: "#A7A7A7"
                 text: qsTr("Deinterlace")
                 focusPolicy: Qt.NoFocus
             }
 
             TabButton {
+                Material.foreground: "#A7A7A7"
                 text: qsTr("Debanding")
                 focusPolicy: Qt.NoFocus
             }
 
             TabButton {
+                Material.foreground: "#A7A7A7"
                 text: qsTr("Sigmoidization")
                 focusPolicy: Qt.NoFocus
             }
 
             TabButton {
+                Material.foreground: "#A7A7A7"
                 text: qsTr("Color")
                 focusPolicy: Qt.NoFocus
             }
 
             TabButton {
+                Material.foreground: "#A7A7A7"
                 text: qsTr("Peak Detection")
                 focusPolicy: Qt.NoFocus
             }
 
             TabButton {
+                Material.foreground: "#A7A7A7"
                 text: qsTr("Color Mapping")
                 focusPolicy: Qt.NoFocus
             }
@@ -123,6 +131,8 @@ DialogView {
                     }
 
                     TextField {
+                        selectionColor: "#A7A7A7"
+                        selectedTextColor: "#000000"
                         id: openurl
                         echoMode: Chiaki.settings.streamerMode ? TextInput.Password : TextInput.Normal
                         text: options_url

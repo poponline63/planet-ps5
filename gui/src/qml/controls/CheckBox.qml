@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Controls.Material
 
 CheckBox {
+    Material.accent: "#5A5A5A"
     property bool firstInFocusChain: false
     property bool lastInFocusChain: false
     property bool sendOutput: false
